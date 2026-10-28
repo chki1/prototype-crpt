@@ -1,17 +1,36 @@
 # prototype crpt
 
-An original night-sky market dashboard built with React, TypeScript and Vite. It includes animated stars, glass controls, dark/light appearance, live cryptocurrency prices and Mongolian currency information.
+Currency and crypto prices in Mongolian tögrög, built with React, TypeScript and Vite. The interface follows iOS 27 and Android 17: four simple screens, floating glass bars, bottom sheets and system fonts, in light and dark.
 
-## What this update adds
+## What this update changes
 
-- **Currency Market Orbit:** actual daily currency history with 7, 30 and 90-day views, alongside the existing crypto charts.
-- **Searchable asset pickers:** choose MNT, USD, EUR, other supported currencies or crypto at the top right and in the converter. Quick choices, category filters, symbols and keyboard navigation replace the old dropdowns.
-- **Bank exchange desk:** choose Golomt or TDB and switch between transfer and cash. Bank buy and sell quotes have separate columns, with the rate date and checked time.
-- **Clear sources:** open **Data & sources** in the footer for the providers and official links.
+**Simpler layout.** The long single page is now four screens, one per tab:
 
-The dashboard supports MNT plus 12 foreign currencies and 10 cryptocurrencies. Bank desk prices always mean **MNT per 1 foreign unit**, including JPY and KRW. Choosing BTC as your display asset changes the dashboard/converter view; bank quotes retain their explicit MNT basis.
+| Screen | What it shows |
+| --- | --- |
+| **Today** | Live status, four key rates (USD, EUR, CNY, BTC) and your watchlist |
+| **Markets** | Every currency and coin, with search and an All / Currencies / Crypto switch |
+| **Convert** | “You have” and “You get about”, with quick amounts and a swap button |
+| **Banks** | Golomt or TDB, transfer or cash, worded as **You sell at** and **You buy at** |
 
-The existing WebSocket connection, watchlists, converter, animations, single Light/Dark button, green Auto button, Vercel Analytics and Speed Insights remain included. Auto follows the system theme; pressing Light/Dark turns Auto off.
+Tap any asset to open its detail sheet: price, chart (1/7/30 days for crypto, 7/30/90 days for currencies), low/high, a star for the watchlist and a Convert button. Settings (the gear) holds the display currency, appearance, glass, animations and where the numbers come from.
+
+**iOS 27 features brought to the web app**
+- Liquid Glass bars with a darker edge and brighter highlight, and a **Glass slider** in Settings (Clear ↔ Tinted), like the new iOS 27 control.
+- The top bar is clear over the large title and turns into a uniform glass bar once content scrolls under it.
+- The tab bar shrinks while you scroll down and returns when you scroll up. Search is its own round button beside the tabs.
+- Bottom sheets with a grabber: swipe down, tap outside or press Esc to close. Haptic tick on iPhone (iOS 18+) when switching tabs and toggles.
+- Respects Reduce Transparency, Increase Contrast and Reduce Motion.
+
+**Android 17 features brought to the web app**
+- Material 3 Expressive-style springy motion and a sliding pill on the active tab.
+- The **back gesture** (including predictive back) closes the open sheet instead of leaving the app.
+- Pull down at the top of a screen to refresh. A short vibration on tab changes.
+- Live Updates-style status chip with a pulsing light while crypto prices stream.
+
+**Minimal colors.** Neutral grey cards on light grey, or true black in dark mode. One accent, the blue of Mongolia’s flag; green and red appear only for price moves. The star sky, planet and decorative fonts are gone, so the page loads faster.
+
+Unchanged: all data sources, caching, fallbacks, the converter maths, watchlist, Add to Home Screen, Vercel Analytics and Speed Insights. Your saved watchlist, theme and display currency carry over.
 
 ## Price sources
 
@@ -87,14 +106,16 @@ npm run build
 npm run dev
 ```
 
-7. Open the Local URL printed in the terminal, usually `http://localhost:5173`. This command serves both the React app and its local API. Check the following:
+7. Open the Local URL printed in the terminal, usually `http://localhost:5173`. Press **F12**, then **Ctrl+Shift+M**, and pick an iPhone or Pixel. Check:
 
-- Top-right asset picker: choose MNT, USD, EUR and BTC. Search by name/code and test converter selection.
-- Market Orbit: choose **Currencies**, then USD or EUR; switch 7D/30D/90D. Choose **Crypto** for crypto history and live prices.
-- Bank exchange desk: Golomt → transfer/cash; verify separate buy/sell values and displayed date. Select TDB and check either its own quotes or the explicit unavailable message.
-- Bank-row chart button: opens that currency in Market Orbit.
-- Light/Dark and Auto: Auto glows green; a manual theme switch turns it off.
-- Footer **Data & sources**: lists the actual providers.
+- The four tabs at the bottom switch screens. Tapping the current tab scrolls to the top.
+- The round search button opens Markets with the search field ready.
+- Tap a rate on Today: the detail sheet opens with a chart. The star adds it to the watchlist; **Convert** opens Convert.
+- Banks: switch Golomt/TDB and Transfer/Cash. Check the date line, or TDB's unavailable message.
+- Gear → Settings: change Appearance (Auto / Light / Dark), move the Glass slider, turn Animations off and on.
+- Press the browser Back button while a sheet is open: only the sheet closes.
+- Make the window wide: a sidebar replaces the tab bar.
+- On your phone, on the same Wi-Fi: open the **Network** URL that `npm run dev` prints (for example `http://192.168.1.20:5173`). Allow Node.js through Windows Firewall if asked. Try pull-to-refresh and swiping a sheet down.
 
 ### Windows troubleshooting
 
@@ -127,7 +148,7 @@ git add src server api tests public index.html package.json package-lock.json RE
 ```
 
 ```powershell
-git commit -m "Add currency Market Orbit bank rates and asset pickers"
+git commit -m "Minimal four-screen redesign for iOS 27 and Android 17"
 ```
 
 ```powershell
@@ -145,7 +166,7 @@ Then repeat the push. The updater text/script and sibling backup do not need to 
 ## Step 3 — Verify on Vercel
 
 1. Open your existing **prototype-crpt** project in Vercel and choose **Deployments**.
-2. Find the commit **Add currency Market Orbit bank rates and asset pickers**. Wait for **Ready** and open the production URL. Refresh with **Ctrl+F5**.
+2. Find the commit **Minimal four-screen redesign for iOS 27 and Android 17**. Wait for **Ready** and open the production URL. Refresh with **Ctrl+F5**.
 3. If the repository is not connected yet, import `chki1/prototype-crpt`. Framework: **Vite**; build command: `npm run build`; output: `dist`; install: `npm ci`. The root directory must contain `package.json` and `api/market.ts`.
 4. Test these paths after your deployed domain:
 
@@ -159,7 +180,8 @@ Then repeat the push. The updater text/script and sibling backup do not need to 
 5. A healthy bank response has its selected `bankId`, `quoteDate`, `fetchedAt` and `quotes` with separate `cash` / `transfer` buy/sell values. The currency chart response has dated `points` and `source: "Bank of Mongolia"`. Compare the displayed quote date and numbers with the linked bank page using the same channel.
 6. If TDB returns **503**, its upstream request was not usable. Inspect the function logs; keep the unavailable state until the bank feed can be reached normally. The implementation does not bypass a bank restriction or relabel Golomt prices as TDB. Other feeds are independent and continue working.
 7. Repeat the local UI checks on the production site. Desktop, mobile, the bank desk and currency chart should all be checked after deployment because local tests do not establish Vercel's upstream connectivity.
-8. Vercel Web Analytics and Speed Insights remain mounted once in `src/main.tsx`. If either is disabled in your Vercel project, enable it in the project's dashboard, redeploy and visit the production site. Data appears after real traffic is collected.
+8. On your phone, open the production URL. **iPhone (Safari):** Share → **Add to Home Screen** → Add. **Android (Chrome):** ⋮ menu → **Add to home screen** (or **Install app**) → Install. Open it from the home screen icon; it runs full screen.
+9. Vercel Web Analytics and Speed Insights remain mounted once in `src/main.tsx`. If either is disabled in your Vercel project, enable it in the project's dashboard, redeploy and visit the production site. Data appears after real traffic is collected.
 
 No API key is needed for the public fiat feeds or Kraken stream. CoinGecko can need an optional Demo API key if history requests are rate-limited. Set `COINGECKO_DEMO_API_KEY` in `.env.local` for local use and Vercel's server environment for deployment; redeploy after changing environment variables. Do not prefix it with `VITE_` or commit a secret.
 
@@ -175,16 +197,23 @@ Kraken updates arrive on actual exchange trades, with reconnect/backoff, hidden/
 
 | File | Purpose |
 | --- | --- |
-| `src/components/MarketOrbit.tsx` | Fiat/crypto history, asset and period controls |
-| `src/components/AssetPicker.tsx` | Shared searchable asset-selection dialog |
-| `src/components/BankRates.tsx` | Bank and cash/transfer buy/sell interface |
-| `src/market.css` | Theme-aware picker and bank desk styling |
-| `src/components/DataDialog.tsx` | Public provider names and links |
-| `server/bank-quotes.ts` | Independent Golomt and TDB quote adapters |
-| `server/fiat-history.ts` | Actual daily reference/cross-rate history |
-| `server/currency-fallback.ts` | Reference feed with the fixed one-bank fallback |
-| `server/market-service.ts` | API validation, isolated caches and failures |
-| `tests/market-orbit.test.ts` | Currency history, quote columns, units and cache isolation |
+| `src/App.tsx` | App shell: screens, top bar, tab bar, sheets, pull to refresh |
+| `src/app.css` | The only stylesheet: colors, glass, layout, light and dark |
+| `src/components/TodayView.tsx` | Today screen |
+| `src/components/MarketsView.tsx` | Markets screen with search and filter |
+| `src/components/ConvertView.tsx` | Converter screen |
+| `src/components/BanksView.tsx` | Bank buy/sell prices |
+| `src/components/AssetSheet.tsx` | Asset detail sheet with chart and watchlist star |
+| `src/components/SettingsSheet.tsx` | Display currency, appearance, glass, animations, sources |
+| `src/components/Sheet.tsx` | Shared bottom sheet / dialog |
+| `src/components/TabBar.tsx` | Floating tab bar and search button |
+| `src/lib/sheets.ts` | Back gesture closes the top sheet |
+| `src/lib/navigation.ts` | Screens, address-bar hash, pull distance |
+| `server/bank-quotes.ts` | Golomt and TDB quote adapters |
+| `server/fiat-history.ts` | Daily reference and cross-rate history |
+| `server/market-service.ts` | API validation, caches and failures |
 | `api/market.ts` | Vercel API function |
 
-The test suite also covers conversion math, WebSocket parsing/reconnect/cleanup, theme transitions, dates and stale-data expiry. Run `npm test` and `npm run build` after source changes.
+The updater removes files the redesign replaced (`src/styles.css`, `src/theme.css`, `src/market.css`, `src/native.css`, and the old `Sky`, `MarketOrbit`, `BankRates`, `Converter`, `CurrencyControl`, `ThemeControl` and `DataDialog` components) after copying them to the backup folder.
+
+Run `npm test` and `npm run build` after source changes.

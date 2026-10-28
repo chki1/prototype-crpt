@@ -1,48 +1,58 @@
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState } from 'react'
 import { CONVERTER_ASSETS } from '../config'
 import type { Asset } from '../types'
 import Icon from './Icon'
+import Sheet from './Sheet'
+import AssetBadge from './AssetBadge'
 
 type Props = { value: string; onChange: (code: string) => void; label: string; options?: Asset[]; compact?: boolean }
+
+/** A button showing the chosen asset; tapping it opens a searchable sheet of assets. */
 export default function AssetPicker({ value, onChange, label, options = CONVERTER_ASSETS, compact = false }: Props) {
   const [open, setOpen] = useState(false), [query, setQuery] = useState(''), [category, setCategory] = useState('all')
-  const dialog = useRef<HTMLDialogElement>(null), search = useRef<HTMLInputElement>(null), list = useRef<HTMLDivElement>(null)
-  const titleId = useId(), selected = options.find(a => a.code === value) ?? options[0]
+  const list = useRef<HTMLUListElement>(null)
+  const selected = options.find(a => a.code === value) ?? options[0]
   const mixed = options.some(a => a.type === 'currency') && options.some(a => a.type === 'crypto')
-  const visible = options.filter(a => (!mixed || category === 'all' || a.type === category) && `${a.code} ${a.name}`.toLowerCase().includes(query.trim().toLowerCase()))
-  const quick = ['MNT', 'USD', 'EUR', 'BTC', 'ETH'].filter(code => options.some(a => a.code === code))
-  useEffect(() => {
-    if (open && !dialog.current?.open) { dialog.current?.showModal(); search.current?.focus() }
-    if (!open && dialog.current?.open) dialog.current.close()
-  }, [open])
+  const search = query.trim().toLowerCase()
+  const visible = options.filter(a => (!mixed || category === 'all' || a.type === category) && `${a.code} ${a.name}`.toLowerCase().includes(search))
+  function show() { setQuery(''); setCategory('all'); setOpen(true) }
   function choose(code: string) { onChange(code); setOpen(false) }
-  function close() { setOpen(false); setQuery(''); setCategory('all') }
-  return <div className={`asset-picker ${compact ? 'is-compact' : ''}`}>
-    <button type="button" className="asset-picker-trigger" aria-label={`${label}: ${selected.code}`} aria-haspopup="dialog" aria-expanded={open} onClick={() => { setQuery(''); setCategory('all'); setOpen(true) }}>
-      <span className={`picker-symbol ${selected.type}`} style={{ '--asset-color': selected.color } as CSSProperties}>{selected.symbol}</span>
-      <span className="picker-trigger-label"><strong>{selected.code}</strong>{!compact && <small>{selected.name}</small>}</span><Icon name="chevron" size={13} />
+
+  return <>
+    <button type="button" className={`picker-button ${compact ? 'is-compact' : ''}`} aria-label={`${label}: ${selected.name}`} aria-haspopup="dialog" onClick={show}>
+      <AssetBadge asset={selected} size={compact ? 'xs' : 's'} />
+      <strong>{selected.code}</strong>
+      <Icon name="chevron" size={14} />
     </button>
-    <dialog ref={dialog} className="asset-picker-dialog" aria-labelledby={titleId} onClose={close} onClick={event => { if (event.target === event.currentTarget) close() }}>
-      <div className="picker-heading"><div><span className="section-eyebrow">YOUR NEXT ORBIT</span><h2 id={titleId}>{label}</h2></div><button className="icon-button" type="button" aria-label={`Close ${label}`} onClick={close}><Icon name="close" /></button></div>
-      <label className="picker-search"><Icon name="search" size={19} /><input ref={search} value={query} onChange={event => setQuery(event.target.value)} placeholder="Search a name or symbol" aria-label={`Search ${label.toLowerCase()}`} autoComplete="off" spellCheck={false} onKeyDown={event => {
-        if (event.key === 'ArrowDown') { event.preventDefault(); list.current?.querySelector<HTMLButtonElement>('button')?.focus() }
-        if (event.key === 'Enter' && visible.length) { event.preventDefault(); choose(visible[0].code) }
-      }} /><kbd>esc</kbd></label>
-      <div className="picker-quick" aria-label="Quick choices">{quick.map(code => <button type="button" key={code} onClick={() => choose(code)} className={code === value ? 'selected' : ''}>{code}</button>)}</div>
-      {mixed && <div className="pill-tabs picker-categories" aria-label="Asset category">{[{ id: 'all', label: 'All assets' }, { id: 'currency', label: 'Currencies' }, { id: 'crypto', label: 'Crypto' }].map(c => <button type="button" key={c.id} aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c.label}</button>)}</div>}
-      <div className="picker-results" ref={list} onKeyDown={event => {
-        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+    <Sheet open={open} onClose={() => setOpen(false)} title={label} className="picker-sheet">
+      <label className="search-field">
+        <Icon name="search" size={18} />
+        <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search" aria-label={`Search ${label.toLowerCase()}`} autoComplete="off" spellCheck={false} enterKeyHint="search"
+          onKeyDown={event => {
+            if (event.key === 'ArrowDown') { event.preventDefault(); list.current?.querySelector<HTMLButtonElement>('button')?.focus() }
+            if (event.key === 'Enter' && visible.length) { event.preventDefault(); choose(visible[0].code) }
+          }} />
+      </label>
+      {mixed && <div className="segmented" role="group" aria-label="Asset type">
+        {[{ id: 'all', label: 'All' }, { id: 'currency', label: 'Currencies' }, { id: 'crypto', label: 'Crypto' }].map(c =>
+          <button type="button" key={c.id} aria-pressed={category === c.id} onClick={() => setCategory(c.id)}>{c.label}</button>)}
+      </div>}
+      <ul className="group list" ref={list} onKeyDown={event => {
+        if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return
         const buttons = [...(list.current?.querySelectorAll<HTMLButtonElement>('button') ?? [])]
-        if (!buttons.length) return
-        event.preventDefault()
         const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
-        const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length
-        buttons[next]?.focus()
+        event.preventDefault()
+        buttons[(index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length]?.focus()
       }}>
-        {visible.map(asset => <button type="button" key={asset.code} className={`picker-option ${value === asset.code ? 'selected' : ''}`} aria-pressed={value === asset.code} onClick={() => choose(asset.code)}><span className={`picker-symbol ${asset.type}`} style={{ '--asset-color': asset.color } as CSSProperties}>{asset.symbol}</span><span><strong>{asset.code}</strong><small>{asset.name}</small></span><span className="picker-kind">{asset.type === 'crypto' ? 'Crypto' : 'Currency'}</span>{value === asset.code && <Icon name="check" size={18} />}</button>)}
-        {!visible.length && <div className="picker-empty"><Icon name="search" size={25} /><p>No assets found.</p><span>Try a currency code, such as USD or BTC.</span></div>}
-      </div>
-      <div className="picker-footer"><span>{visible.length} {visible.length === 1 ? 'asset' : 'assets'}</span><span>↑ ↓ to explore · Enter to choose</span></div>
-    </dialog>
-  </div>
+        {visible.map(asset => <li key={asset.code}>
+          <button type="button" className="row" aria-pressed={asset.code === value} onClick={() => choose(asset.code)}>
+            <AssetBadge asset={asset} />
+            <span className="row-main"><strong>{asset.name}</strong><small>{asset.code}</small></span>
+            {asset.code === value && <Icon name="check" size={20} className="row-check" />}
+          </button>
+        </li>)}
+      </ul>
+      {!visible.length && <p className="empty-note">No match for “{query.trim()}”. Try a code such as USD or BTC.</p>}
+    </Sheet>
+  </>
 }

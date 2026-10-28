@@ -28,7 +28,7 @@ export function useTheme() {
     root.dataset.theme = resolved
     root.dataset.appearance = preference
     root.style.colorScheme = resolved
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#0b0c17' : '#edf0f8')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#000000' : '#f2f3f5')
   }, [preference, resolved])
 
   const selectTheme = useCallback((next: ThemePreference) => {

@@ -37,13 +37,13 @@ export default function PriceChart({ points, currency, loading, error, retry, da
 
   if (!chart) return <div className={`chart-empty ${loading ? 'is-loading' : ''}`} role="status">
     <Icon name={loading ? 'sparkles' : 'chart'} size={30} />
-    <p>{loading ? 'Gathering a little market history…' : 'Price history is taking a moment.'}</p>
-    <span>{loading ? 'Loading historical prices' : error ?? 'Historical data is unavailable for this asset.'}</span>
-    {!loading && <button className="text-button" onClick={retry}>Try again <Icon name="refresh" size={14} /></button>}
+    <p>{loading ? 'Loading chart…' : 'Chart unavailable'}</p>
+    {!loading && <span>{error ?? 'Price history for this asset could not be loaded.'}</span>}
+    {!loading && <button type="button" className="text-button" onClick={retry}><Icon name="refresh" size={15} /> Try again</button>}
   </div>
 
   return <div className="price-chart">
-    {error && <div className="chart-cache-note">Saved history · current history could not be refreshed</div>}
+    {error && <div className="chart-cache-note">Showing saved chart. It couldn’t be updated just now.</div>}
     <div className="chart-canvas">
       <svg className="large-chart" viewBox="0 0 770 250" role="img" aria-label={`${currency.code} price history. Low ${formatPrice(chart.rawMin)} ${currency.code}; high ${formatPrice(chart.rawMax)} ${currency.code}. Use arrow keys to inspect points.`}
         tabIndex={0} onPointerLeave={() => setHover(null)} onBlur={() => setHover(null)}
@@ -65,7 +65,7 @@ export default function PriceChart({ points, currency, loading, error, retry, da
         </defs>
         {[0, 1, 2, 3].map(i => { const value = chart.min + (chart.max - chart.min) * i / 3; const y = chart.y(value); return <g key={i}><line x1="12" y1={y} x2="687" y2={y} stroke="var(--chart-grid)" strokeDasharray="3 5" /><text x="704" y={y + 4} className="chart-axis">{chart.axisFormat.format(value)}</text></g> })}
         <path d={chart.area} fill={`url(#area-${id})`} />
-        <path className="chart-line" d={chart.line} fill="none" stroke={`url(#line-${id})`} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path className="chart-line" d={chart.line} fill="none" stroke={`url(#line-${id})`} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
         <circle cx="686" cy={chart.y(points[points.length - 1][1])} r="4" fill="var(--chart-end)" className="chart-endpoint" />
         {[0, 1, 2, 3, 4].map(i => { const t = chart.t0 + (chart.t1 - chart.t0) * i / 4; return <text key={i} x={12 + 674 * i / 4} y="245" textAnchor={i === 0 ? 'start' : i === 4 ? 'end' : 'middle'} className="chart-axis">{timeLabel(t)}</text> })}
         {selected && <g><line x1={chart.x(selected[0])} y1="14" x2={chart.x(selected[0])} y2="224" stroke="var(--chart-end)" strokeOpacity="0.4" strokeDasharray="4 4" /><circle cx={chart.x(selected[0])} cy={chart.y(selected[1])} r="5" fill="var(--chart-end)" stroke="var(--opaque-panel)" strokeWidth="2" /></g>}

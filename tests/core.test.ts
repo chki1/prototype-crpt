@@ -157,10 +157,10 @@ test('first paint follows the system without a saved override and sets native co
   assert.equal(light.dataset.appearance, 'system')
   assert.equal(light.dataset.theme, 'light')
   assert.equal(light.style.colorScheme, 'light')
-  assert.equal(light.meta.content, '#edf0f8')
+  assert.equal(light.meta.content, '#f2f3f5')
   assert.equal(dark.dataset.theme, 'dark')
   assert.equal(dark.style.colorScheme, 'dark')
-  assert.equal(dark.meta.content, '#0b0c17')
+  assert.equal(dark.meta.content, '#000000')
 })
 
 test('a manual choice survives reload and takes priority over the device theme', () => {
