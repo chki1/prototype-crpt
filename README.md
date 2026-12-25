@@ -1,48 +1,45 @@
 # prototype crpt
 
-Currency and crypto prices in Mongolian tögrög, built with React, TypeScript and Vite. The interface follows iOS 27 and Android 17: four simple screens, floating glass bars, bottom sheets and system fonts, in light and dark.
+Гадаад валют, криптовалютын ханшийг төгрөгөөр харуулдаг вэб апп. React, TypeScript, Vite дээр бүтээсэн. Дэлгэцийн загвар нь iOS 27, Android 17-г дагасан: энгийн дөрвөн дэлгэц, шил мэт тунгалаг хөвөгч цэс, доороос гарч ирдэг цонх, төхөөрөмжийн өөрийн үсгийн фонттой, цайвар ба бараан горимын алинд нь ч ажиллана.
 
-## What this update changes
 
-**Simpler layout.** The long single page is now four screens, one per tab:
 
-| Screen | What it shows |
+| Дэлгэц | Юу харагдах вэ |
 | --- | --- |
-| **Today** | Live status, four key rates (USD, EUR, CNY, BTC) and your watchlist |
-| **Markets** | Every currency and coin, with search and an All / Currencies / Crypto switch |
-| **Convert** | “You have” and “You get about”, with quick amounts and a swap button |
-| **Banks** | Golomt or TDB, transfer or cash, worded as **You sell at** and **You buy at** |
+| **Today** (Өнөөдөр) | Холболт хэвийн эсэх, дөрвөн гол ханш (USD, EUR, CNY, BTC), таны хяналтын жагсаалт |
+| **Markets** (Зах зээл) | Бүх валют, криптовалют. Хайж болно, мөн All / Currencies / Crypto (Бүгд / Валют / Крипто) гэж ялгаж үзнэ |
+| **Convert** (Хөрвүүлэх) | “You have” (Танд байгаа мөнгө), “You get about” (Ойролцоогоор авах мөнгө) гэсэн хоёр нүд, бэлэн дүнгүүд, хоёр валютын байрыг солих товч |
+| **Banks** (Банк) | Голомт банк эсвэл ХХБ (TDB), бэлэн бус эсвэл бэлэн ханш. Ханшийг **You sell at** (Таны зарах ханш), **You buy at** (Таны авах ханш) гэж харуулна |
 
-Tap any asset to open its detail sheet: price, chart (1/7/30 days for crypto, 7/30/90 days for currencies), low/high, a star for the watchlist and a Convert button. Settings (the gear) holds the display currency, appearance, glass, animations and where the numbers come from.
+Валют, криптовалютын аль нэг дээр дарахад дэлгэрэнгүй цонх гарч ирнэ. Тэндээс үнэ, график (криптовалют 1/7/30 хоног, валют 7/30/90 хоног), хамгийн доод, дээд ханшийг харж, од дээр дарж хяналтын жагсаалтдаа нэмэх, **Convert** товчоор хөрвүүлэх боломжтой. Тохиргоо буюу араатай товчоор орж ханшийг ямар валютаар харахаа сонгож, өнгө төрх, шилэн харагдац, хөдөлгөөнийг өөрчилнө. Тоо баримт хаанаас ирдгийг ч эндээс үзнэ.
 
-**iOS 27 features brought to the web app**
-- Liquid Glass bars with a darker edge and brighter highlight, and a **Glass slider** in Settings (Clear ↔ Tinted), like the new iOS 27 control.
-- The top bar is clear over the large title and turns into a uniform glass bar once content scrolls under it.
-- The tab bar shrinks while you scroll down and returns when you scroll up. Search is its own round button beside the tabs.
-- Bottom sheets with a grabber: swipe down, tap outside or press Esc to close. Haptic tick on iPhone (iOS 18+) when switching tabs and toggles.
-- Respects Reduce Transparency, Increase Contrast and Reduce Motion.
+**iOS 27-гоос вэб аппд оруулсан зүйлс**
+- Liquid Glass маягийн шилэн цэс: ирмэг нь арай бараан, гялбаа нь арай тод. iOS 27-гийн шинэ тохируулгатай адил **Glass гулсуур** Тохиргоонд нэмэгдсэн (Clear ↔ Tinted буюу Тунгалаг ↔ Өнгөт).
+- Дээд хэсгийн самбар том гарчгийн дээр тунгалаг харагдана. Хуудсыг гүйлгэж, агуулга доогуур нь орж эхлэхэд жигд шилэн өнгөтэй болно.
+- Хуудсыг доош гүйлгэхэд доод цэс жижгэрч, дээш гүйлгэхэд буцаад томорно. Хайлт цэсийн хажууд тусдаа дугуй товчтой.
+- Доороос гарч ирдэг цонхыг доош шудрах, гадуур нь дарах эсвэл Esc дарж хаана. Дэлгэц, тохиргоо солих бүрд iPhone (iOS 18+) хөнгөн чичирнэ.
+- Утасны Reduce Transparency, Increase Contrast, Reduce Motion тохиргоог дагаж ажиллана.
 
-**Android 17 features brought to the web app**
-- Material 3 Expressive-style springy motion and a sliding pill on the active tab.
-- The **back gesture** (including predictive back) closes the open sheet instead of leaving the app.
-- Pull down at the top of a screen to refresh. A short vibration on tab changes.
-- Live Updates-style status chip with a pulsing light while crypto prices stream.
+**Android 17-гоос вэб аппд оруулсан зүйлс**
+- Material 3 Expressive маягийн уян, зөөлөн хөдөлгөөнтэй. Сонгосон цэсийг заах тэмдэг гулсаж шилждэг.
+- **Буцах дохио** (дараагийн дэлгэцийг урьдчилж харуулдаг шинэ дохио ч мөн адил) хийхэд аппаас гарахгүй, зөвхөн нээлттэй цонх хаагдана.
+- Дэлгэцийн дээд хэсгээс доош татахад ханш шинэчлэгдэнэ. Доод цэсээс сонгоход богино чичирнэ.
+- Криптовалютын үнэ шууд орж ирж байх үед Live Updates маягийн жижиг тэмдэг дээр гэрэл анивчина.
 
-**Minimal colors.** Neutral grey cards on light grey, or true black in dark mode. One accent, the blue of Mongolia’s flag; green and red appear only for price moves. The star sky, planet and decorative fonts are gone, so the page loads faster.
+**Өнгө цөөтэй.** Цайвар горимд цайвар саарал дэвсгэр дээр саарал картууд, бараан горимд цэв хар дэвсгэр харагдана. Онцлох ганц өнгө нь Монгол Улсын төрийн далбааны хөх. Ногоон, улаан өнгөөр зөвхөн үнийн өсөлт, бууралтыг заана. Одтой тэнгэр, гараг, гоёлын фонтыг хассан тул хуудас илүү хурдан нээгдэнэ.
 
-Unchanged: all data sources, caching, fallbacks, the converter maths, watchlist, Add to Home Screen, Vercel Analytics and Speed Insights. Your saved watchlist, theme and display currency carry over.
 
-## Price sources
+## Ханшийн мэдээлэл
 
-| Feature | Source | How it is obtained |
+| Юуг | Хаанаас | Яаж |
 | --- | --- | --- |
-| Daily reference rates and currency history | [Bank of Mongolia](https://www.mongolbank.mn/mn/currency-rates) | The official page's public data endpoint |
-| Golomt buy/sell prices | [Golomt Bank](https://www.golomtbank.com/exchange) | The bank website's public dated JSON endpoint |
-| TDB buy/sell prices | [Trade and Development Bank](https://www.tdbm.mn/mn/exchange-rates) | The official dated exchange-rate table |
-| Live crypto prices | [Kraken](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/ticker) | Native browser WebSocket, USD trading pairs |
-| Crypto history, market caps and reference quotes | [CoinGecko](https://www.coingecko.com/en/api) | Server-side HTTP requests |
+| Өдрийн албан ханш, валютын ханшийн түүх | [Монголбанк](https://www.mongolbank.mn/mn/currency-rates) | Албан ёсны хуудасны хүн бүрд нээлттэй өгөгдлийн хаягаас |
+| Голомт банкны авах, зарах ханш | [Голомт банк](https://www.golomtbank.com/exchange) | Банкны сайтын нээлттэй JSON хаягаас, огноогоор нь |
+| ХХБ-ны авах, зарах ханш | [Худалдаа, хөгжлийн банк](https://www.tdbm.mn/mn/exchange-rates) | Банкны сайтад огноотой нь тавьдаг ханшийн хүснэгтээс |
+| Криптовалютын тухайн агшны үнэ | [Kraken](https://docs.kraken.com/exchange/api-reference/spot-websocket-v2/ticker) | Хөтчөөс WebSocket-ээр шууд холбогдож, USD-тэй хосолсон үнийг авна |
+| Криптовалютын үнийн түүх, зах зээлийн үнэлгээ, лавлах үнэ | [CoinGecko](https://www.coingecko.com/en/api) | Серверээс HTTP хүсэлт илгээж авна |
 
-Exact fiat requests implemented in the source:
+Валютын ханш авахдаа код яг дараах хүсэлтийг илгээдэг:
 
 ```text
 POST https://www.mongolbank.mn/mn/currency-rates/data?startDate=YYYY-MM-DD&endDate=YYYY-MM-DD
@@ -50,23 +47,21 @@ GET  https://www.golomtbank.com/api/exchange/?date=YYYYMMDD
 GET  https://www.tdbm.mn/mn/exchange-rates
 ```
 
-Dates use Ulaanbaatar time. These are public website feeds, rather than guaranteed contracted APIs; the banks can change their formats or availability. There is no GoGo feed or bank-price averaging in this implementation.
+Огноог Улаанбаатарын цагаар бодно. Эдгээр нь банкуудын сайтад нээлттэй байдаг өгөгдөл ба гэрээгээр баталгаажсан API биш. Тиймээс банк хэлбэрийг нь өөрчлөх, эсвэл хандах боломжгүй болгох боломжтой. 
 
-**Buy / Авах** means the bank buys your foreign currency. **Sell / Зарах** means you buy foreign currency from the bank. Cash and transfer values are separate. Missing and zero provider values display as an em dash. Selecting one bank never displays another bank's quotes under its name.
+**Buy / Авах** гэдэг нь банк танаас валют авах ханш, **Sell / Зарах** гэдэг нь банк танд валют зарах ханш. Бэлэн ба бэлэн бус ханшийг тус тусад нь харуулна. Банк ханшаа тавиагүй эсвэл тэг гэж тавьсан бол оронд нь урт зураас (—) гарна. Нэг банкийг сонгосон үед өөр банкны ханшийг түүний нэрээр хэзээ ч харуулахгүй.
 
-Currency-to-currency history uses the actual published reference rate on each date. The bank desk shows current bank offers separately; it does not pretend to have historical bank buy/sell series. Weekends and holidays may have no newly published quote. Crypto charts and currency charts quoted in crypto convert USD history using the latest display-asset quote; the interface labels these converted views.
+Хоёр валютын харьцааны түүхийг өдөр бүр зарласан албан ханшаар гаргана. Банкны хэсэгт зөвхөн одоогийн ханш байх бөгөөд авах, зарах ханшийн түүх байхгүй гэдгийг апп нуудаггүй. Амралт, баярын өдөр шинэ ханш гарахгүй байж болно. Криптовалютын график, мөн криптовалютаар илэрхийлсэн валютын графикийг зурахдаа USD-ээрх түүхийг таны сонгосон валютын хамгийн сүүлийн ханшаар хөрвүүлдэг. Ингэж хөрвүүлсэн график дээр тайлбар тэмдэглэгээ гарна.
 
-Dashboard conversions normally use the latest Bank of Mongolia reference snapshot. If that request fails or returns invalid/old data, the existing fallback uses one complete TDB transfer-sell snapshot, labeled **Bank sell**. A bank desk selection does not change that conversion basis. Reverse and cross conversions calculated from reference/sell quotes are indicative, rather than executable two-sided bank offers.
+Апп мөнгийг хөрвүүлэхдээ ихэнхдээ Монголбанкны хамгийн сүүлийн албан ханшийг ашиглана. Хүсэлт амжилтгүй болсон, эсвэл буруу, хуучин ханш ирсэн бол ХХБ-ны бэлэн бус зарах ханшийг бүтнээр нь авч, **Bank sell** гэж тэмдэглэнэ. Банкны хэсэгт аль банкийг сонгосон нь энэ тооцоонд нөлөөлөхгүй. Албан ханш, зарах ханшаас бодож гаргасан урвуу болон хөндлөн ханш бол баримжаа тоо. Банк яг тэр ханшаар авч, зарна гэж ойлгож болохгүй.
 
-### Verification on 23 October 2026
 
-The Bank of Mongolia daily history endpoint and Golomt's dated JSON endpoint returned HTTP 200 and were validated against the new adapters. TDB's page was available to source inspection, but a direct server request from this build environment returned HTTP 403. Its adapter and unavailable state are implemented and tested; successful live TDB access from Vercel remains unverified. A failed bank request produces a clear unavailable state or that same bank's marked saved quotes.
 
-## Step 1 — Update in VS Code
+## 1-р алхам. VS Code дээр шинэчлэх
 
-1. Download **prototype-crpt-update.txt** and place it in `F:\dev\projects\prototype-crpt`, beside `package.json`. Keep the exact filename; ensure Windows has not added another `.txt` extension.
-2. Open this project folder in VS Code. Stop the dev server with **Ctrl+C**. The updater contains the full readable project source. You can open the text file in VS Code to review it before running.
-3. Open **Terminal → New Terminal** using PowerShell. Run the following commands **one at a time**. Stop if any command fails.
+1. **prototype-crpt-update.txt** файлыг татаж аваад `F:\dev\projects\prototype-crpt` хавтаст, `package.json` файлын хажууд тавина. Файлын нэрийг бүү өөрчил. Windows нэрийн ард дахин нэг `.txt` залгачихсан эсэхийг хараарай.
+2. Төслийн хавтсаа VS Code дээр нээнэ. Ажиллаж байгаа dev серверийг **Ctrl+C** дарж зогсооно. Шинэчлэх файл дотор төслийн бүх код уншиж болох хэлбэрээр бий. Ажиллуулахаасаа өмнө VS Code дээр нээгээд хянаж болно.
+3. **Terminal → New Terminal** гэж орж PowerShell нээнэ. Доорх командуудыг **нэг нэгээр нь** ажиллуулна. Алдаа гарвал тэр дор нь зогсоорой.
 
 ```powershell
 cd F:\dev\projects\prototype-crpt
@@ -80,17 +75,16 @@ Copy-Item .\prototype-crpt-update.txt .\prototype-crpt-update.mjs
 node .\prototype-crpt-update.mjs
 ```
 
-The updater first backs up changed existing source files in a dated sibling folder, such as `F:\dev\projects\prototype-crpt-backup-2026-...`. It retains Git history and `.env.local`. It refuses to run unless `package.json` identifies the project as `prototype-crpt`.
+Шинэчлэх скрипт юуны өмнө өөрчлөгдөх файлуудыг төслийн хажууд үүсгэсэн огноотой хавтаст хуулж нөөцөлнө (жишээ нь `F:\dev\projects\prototype-crpt-backup-2026-...`). Git-ийн түүх, `.env.local` файлд хүрэхгүй. `package.json` дотор төслийн нэр `prototype-crpt` гэж байхгүй бол скрипт ажиллахаас татгалзана.
 
-4. If the updater reports changed package files, or dependencies are incomplete, install them:
+4. Package файлууд өөрчлөгдсөн гэж скрипт хэлбэл, эсвэл шаардлагатай сангууд дутуу байвал суулгаарай:
 
 ```powershell
 npm ci --include=dev
 ```
 
-This update adds no new dependencies. A project with a successful existing installation can proceed directly to the tests. Use Node.js 22.12 or newer, as required by this project's package file.
 
-5. Run the tests, then the build, separately:
+5. Эхлээд тестээ, дараа нь build командаа тусад нь ажиллуулна:
 
 ```powershell
 npm test
@@ -100,44 +94,44 @@ npm test
 npm run build
 ```
 
-6. Start the local website:
+6. Сайтаа өөрийн компьютер дээр асаана:
 
 ```powershell
 npm run dev
 ```
 
-7. Open the Local URL printed in the terminal, usually `http://localhost:5173`. Press **F12**, then **Ctrl+Shift+M**, and pick an iPhone or Pixel. Check:
+7. Терминал дээр гарсан Local хаягийг нээнэ. Ихэвчлэн `http://localhost:5173` байдаг. **F12**, дараа нь **Ctrl+Shift+M** дараад iPhone эсвэл Pixel сонгоно. Дараах зүйлсийг шалгаарай:
 
-- The four tabs at the bottom switch screens. Tapping the current tab scrolls to the top.
-- The round search button opens Markets with the search field ready.
-- Tap a rate on Today: the detail sheet opens with a chart. The star adds it to the watchlist; **Convert** opens Convert.
-- Banks: switch Golomt/TDB and Transfer/Cash. Check the date line, or TDB's unavailable message.
-- Gear → Settings: change Appearance (Auto / Light / Dark), move the Glass slider, turn Animations off and on.
-- Press the browser Back button while a sheet is open: only the sheet closes.
-- Make the window wide: a sidebar replaces the tab bar.
-- On your phone, on the same Wi-Fi: open the **Network** URL that `npm run dev` prints (for example `http://192.168.1.20:5173`). Allow Node.js through Windows Firewall if asked. Try pull-to-refresh and swiping a sheet down.
+- Доод цэсийн дөрвөн товчоор дэлгэц солигдоно. Одоо байгаа дэлгэцийнхээ товчийг дахин дарвал хуудасны эхэнд очно.
+- Дугуй хайлтын товч дарахад Markets нээгдэж, хайх үгээ шууд бичиж болно.
+- Today дэлгэцийн аль нэг ханш дээр дарахад графиктай дэлгэрэнгүй цонх гарна. Од дээр дарвал хяналтын жагсаалтад нэмэгдэж, **Convert** товч дарвал Convert дэлгэц нээгдэнэ.
+- Banks дэлгэцэд Голомт/ХХБ, Transfer/Cash (Бэлэн бус/Бэлэн) сонголтыг сольж үзнэ. Огноо зөв эсэхийг, эсвэл ХХБ-ны ханш алга гэсэн мэдэгдлийг хараарай.
+- Араатай товч → Settings: Appearance (Auto / Light / Dark) сонголтыг сольж, Glass гулсуурыг хөдөлгөж, Animations-ыг унтрааж, асааж үзнэ.
+- Цонх нээлттэй байхад хөтчийн Back товчийг дарвал зөвхөн тэр цонх хаагдана.
+- Хөтчийн цонхоо өргөсгөхөд доод цэсийн оронд хажуугийн цэс гарна.
+- Утсаа ижил Wi-Fi-д холбоод `npm run dev` командын гаргасан **Network** хаягийг нээнэ (жишээ нь `http://192.168.1.20:5173`). Windows Firewall асуувал Node.js-ийг зөвшөөрнө. Доош татаж шинэчлэх, цонхыг доош шудраад хаах хоёрыг туршаад үзээрэй.
 
-### Windows troubleshooting
+### Windows дээрх асуудал
 
-If PowerShell reports access denied for `ConsoleHost_history.txt`, disable history saving for this terminal session and continue:
+PowerShell `ConsoleHost_history.txt` файлд хандах эрхгүй (access denied) гэвэл командын түүх хадгалахыг зөвхөн энэ удаад унтраагаад үргэлжлүүлнэ:
 
 ```powershell
 Set-PSReadLineOption -HistorySaveStyle SaveNothing
 ```
 
-That warning concerns PowerShell command history. It does not prove `Copy-Item` failed. Check the copied file:
+Энэ анхааруулга зөвхөн PowerShell-ийн командын түүхэд хамаатай. `Copy-Item` бүтээгүй гэж шууд дүгнэж болохгүй. Файл хуулагдсан эсэхийг ингэж шалгана:
 
 ```powershell
 Test-Path .\prototype-crpt-update.mjs
 ```
 
-If `npm ci` reports **EBUSY**, stop dev servers and close VS Code. Restart Windows if the file stays locked, reopen the project and retry `npm ci --include=dev`. Wait for a successful installation before running the build. A missing `tsc` after a failed install means the dependencies are incomplete. Do not commit a failed build.
+`npm ci` ажиллуулахад **EBUSY** алдаа гарвал dev серверүүдээ зогсоож, VS Code-оо хаана. Файл түгжээтэй хэвээр байвал Windows-оо дахин асааж, төслөө нээгээд `npm ci --include=dev` командыг дахин өгнө. Сангууд бүрэн сууж дуустал build хийж болохгүй. Суулгаж чадаагүйн дараа `tsc` олдохгүй байвал сангууд дутуу байна гэсэн үг. Build нь алдаа өгсөн кодыг бүү commit хий.
 
-Git's LF/CRLF warnings are informational. Never paste the terminal prompt `PS F:\...>` or the continuation marker `>>` as part of a command.
+Git-ийн LF/CRLF анхааруулга зөвхөн мэдээллийн чанартай, алдаа биш. Терминалын эхэнд байдаг `PS F:\...>` бичиг, үргэлжлэл заадаг `>>` тэмдгийг командтай хамт хэзээ ч бүү хуул.
 
-## Step 2 — Push to GitHub
+## 2-р алхам. GitHub руу илгээх
 
-Stop the dev server with **Ctrl+C**. Run each command separately:
+Dev серверээ **Ctrl+C** дарж зогсооно. Команд бүрийг тусад нь ажиллуулна:
 
 ```powershell
 git status --short
@@ -155,20 +149,20 @@ git commit -m "Minimal four-screen redesign for iOS 27 and Android 17"
 git push origin main
 ```
 
-If the remote still contains `YOUR_USERNAME`, correct the existing remote once, rather than adding it again:
+GitHub-ийн хаягт `YOUR_USERNAME` гэсэн үг хэвээр байвал шинээр хаяг нэмэх хэрэггүй, байгааг нь нэг удаа засна:
 
 ```powershell
 git remote set-url origin https://github.com/chki1/prototype-crpt.git
 ```
 
-Then repeat the push. The updater text/script and sibling backup do not need to be committed. The GitHub repository is [chki1/prototype-crpt](https://github.com/chki1/prototype-crpt).
+Дараа нь push командаа дахин өгнө. Шинэчлэх текст файл, скрипт, хажууд нь үүссэн нөөц хавтсыг commit хийх шаардлагагүй. Төслийн GitHub хуудас: [chki1/prototype-crpt](https://github.com/chki1/prototype-crpt).
 
-## Step 3 — Verify on Vercel
+## 3-р алхам. Vercel дээр шалгах
 
-1. Open your existing **prototype-crpt** project in Vercel and choose **Deployments**.
-2. Find the commit **Minimal four-screen redesign for iOS 27 and Android 17**. Wait for **Ready** and open the production URL. Refresh with **Ctrl+F5**.
-3. If the repository is not connected yet, import `chki1/prototype-crpt`. Framework: **Vite**; build command: `npm run build`; output: `dist`; install: `npm ci`. The root directory must contain `package.json` and `api/market.ts`.
-4. Test these paths after your deployed domain:
+1. Vercel дээрээ **prototype-crpt** төслөө нээгээд **Deployments** руу орно.
+2. **Minimal four-screen redesign for iOS 27 and Android 17** гэсэн commit-ыг олно. Төлөв нь **Ready** болсны дараа жинхэнэ сайтынхаа (production) хаягийг нээж, **Ctrl+F5** дарж шинэчилнэ.
+3. GitHub-ийн төслөө Vercel-тэй холбож амжаагүй бол `chki1/prototype-crpt`-г импортлоорой. Framework: **Vite**; build команд: `npm run build`; гаралтын хавтас: `dist`; суулгах команд: `npm ci`. Үндсэн хавтас дотор `package.json`, `api/market.ts` хоёр заавал байх ёстой.
+4. Сайтынхаа хаягийн ард доорх замуудыг залгаж нээгээд шалгана:
 
 ```text
 /api/market?resource=bank&bank=golomt
@@ -177,43 +171,43 @@ Then repeat the push. The updater text/script and sibling backup do not need to 
 /api/market?resource=rates&feed=auto-v1
 ```
 
-5. A healthy bank response has its selected `bankId`, `quoteDate`, `fetchedAt` and `quotes` with separate `cash` / `transfer` buy/sell values. The currency chart response has dated `points` and `source: "Bank of Mongolia"`. Compare the displayed quote date and numbers with the linked bank page using the same channel.
-6. If TDB returns **503**, its upstream request was not usable. Inspect the function logs; keep the unavailable state until the bank feed can be reached normally. The implementation does not bypass a bank restriction or relabel Golomt prices as TDB. Other feeds are independent and continue working.
-7. Repeat the local UI checks on the production site. Desktop, mobile, the bank desk and currency chart should all be checked after deployment because local tests do not establish Vercel's upstream connectivity.
-8. On your phone, open the production URL. **iPhone (Safari):** Share → **Add to Home Screen** → Add. **Android (Chrome):** ⋮ menu → **Add to home screen** (or **Install app**) → Install. Open it from the home screen icon; it runs full screen.
-9. Vercel Web Analytics and Speed Insights remain mounted once in `src/main.tsx`. If either is disabled in your Vercel project, enable it in the project's dashboard, redeploy and visit the production site. Data appears after real traffic is collected.
+5. Банкны хариу зөв бол сонгосон банкны `bankId`, `quoteDate`, `fetchedAt`, мөн `cash` / `transfer` тус бүрийн авах, зарах ханштай `quotes` ирнэ. Валютын графикийн хариунд огноотой `points`, бас `source: "Bank of Mongolia"` байна. Апп дээрх огноо, ханшийг банкны өөрийнх нь хуудастай тулгаарай. Бэлнийг бэлэнтэй, бэлэн бусыг бэлэн бустай нь харьцуулна.
+6. ХХБ **503** хариу өгвөл банкнаас ашиглаж болох ханш ирээгүй гэсэн үг. Vercel-ийн функцийн бүртгэлийг (log) шалгаж, банкны ханш хэвийн ирдэг болтол ханш алга гэсэн мэдэгдлийг хэвээр үлдээнэ. Апп банкны тавьсан хязгаарыг тойрдоггүй, Голомт банкны ханшийг ХХБ-ныхаар харуулдаггүй. Бусад эх сурвалж үүнээс хамаарахгүй, хэвийн ажиллана.
+7. Компьютер дээрээ шалгасан зүйлсээ жинхэнэ сайт дээрээ дахин шалгана. Компьютер дээрх тест амжилттай болсон нь Vercel банкуудтай холбогдож чадна гэсэн баталгаа биш. Тиймээс компьютер, утас дээр яаж харагдаж байгааг, банкны хэсэг, валютын графикийг бүгдийг нь үзээрэй.
+8. Утсаараа жинхэнэ сайтынхаа хаягийг нээнэ. **iPhone (Safari):** Share → **Add to Home Screen** → Add. **Android (Chrome):** ⋮ цэс → **Add to home screen** (эсвэл **Install app**) → Install. Утасны нүүр дэлгэц дээр гарсан дүрсээр нь нээхэд бүтэн дэлгэцээр ажиллана.
+9. Vercel Web Analytics, Speed Insights хоёрыг өмнөх шигээ `src/main.tsx` дотор нэг удаа холбосон. Аль нэг нь Vercel дээр унтраалттай байвал төслийнхөө самбараас асааж, дахин байршуулаад (deploy) сайт руугаа орж үзнэ. Хүмүүс сайтаар зочилж эхэлсний дараа тоо гарч ирнэ.
 
-No API key is needed for the public fiat feeds or Kraken stream. CoinGecko can need an optional Demo API key if history requests are rate-limited. Set `COINGECKO_DEMO_API_KEY` in `.env.local` for local use and Vercel's server environment for deployment; redeploy after changing environment variables. Do not prefix it with `VITE_` or commit a secret.
+Валютын нээлттэй эх сурвалж, Kraken-ий шууд үнэд API түлхүүр хэрэггүй. Харин үнийн түүх татах хүсэлт CoinGecko-гийн хязгаарт хүрвэл Demo API түлхүүр хэрэг болж магадгүй. `COINGECKO_DEMO_API_KEY`-г компьютер дээрээ `.env.local` файлд, сайтдаа бол Vercel-ийн серверийн орчны хувьсагчид (environment variables) оруулна. Хувьсагч өөрчилсөн бол сайтаа дахин байршуулна. Нэрийнх нь өмнө `VITE_` бүү залга, нууц түлхүүрээ бүү commit хий.
 
-## Refresh, caching and failure behavior
+## Ханш хэр ойрхон шинэчлэгддэг, алдаа гарвал яадаг вэ
 
-The bank desk checks every five minutes while visible. Bank snapshots cache independently for five minutes, with same-bank saved results allowed for up to one hour after refresh failure. Currency history caches per currency/quote/period for one hour; saved history can be retained up to 24 hours. Source dates and saved-state labels remain visible.
+Банкны хэсэг дэлгэц дээр нээлттэй байх зуур таван минут тутам шинэ ханш байгаа эсэхийг шалгана. Банк бүрийн ханшийг тусад нь таван минут хадгална. Шинэ ханш авч чадахгүй бол мөн тэр банкны хадгалсан ханшийг дээд тал нь нэг цаг үзүүлж болно. Валютын ханшийн түүхийг валют, харьцуулсан валют, хугацаа тус бүрээр нэг цаг хадгалах бөгөөд дээд тал нь 24 цаг ашиглана. Ханшийн огноо, хадгалсан ханш гэсэн тэмдэглэгээ үргэлж харагдана.
 
-The dashboard's reference feed checks every 15 minutes while visible. The server tries Bank of Mongolia for up to nine seconds, then the fixed TDB transfer-sell fallback for up to six seconds. Primary cache lifetime is one hour; a successful fallback caches for 15 minutes. No cells from different sources or dates are combined into one FX snapshot.
+Нээлттэй байх зуураа апп албан ханшийг 15 минут тутам шалгадаг. Сервер Монголбанкны хариуг есөн секунд хүртэл хүлээнэ. Хариу ирэхгүй бол нөөц болгож ХХБ-ны бэлэн бус зарах ханшийг авах гэж зургаан секунд хүртэл хүлээнэ. Монголбанкны ханшийг нэг цаг, нөөц ханшийг 15 минут хадгална. Өөр өөр эх сурвалж, өөр өөр өдрийн ханшийг хооронд нь хольдоггүй.
 
-Kraken updates arrive on actual exchange trades, with reconnect/backoff, hidden/offline pause and stale-price expiry. The public fiat feeds publish periodic quotes, so currencies do not pretend to tick on a WebSocket. All times shown by the app use Ulaanbaatar time (UTC+8).
+Kraken-ий үнэ бирж дээр арилжаа хийгдэх бүрд шинэчлэгдэнэ. Холболт тасарвал завсарлагаа аажмаар уртасгаж дахин холбогдоно. Апп далд орсон эсвэл сүлжээ тасарсан үед түр зогсож, хэт хуучирсан үнийг харуулахаа болино. Банкууд валютын ханшаа үе үе шинэчилдэг тул апп валютын ханшийг секунд тутам хөдөлж байгаа мэт харуулдаггүй. Апп дээрх бүх цаг Улаанбаатарын цаг (UTC+8).
 
-## Key source files
+## Гол файлууд
 
-| File | Purpose |
+| Файл | Юу хийдэг вэ |
 | --- | --- |
-| `src/App.tsx` | App shell: screens, top bar, tab bar, sheets, pull to refresh |
-| `src/app.css` | The only stylesheet: colors, glass, layout, light and dark |
-| `src/components/TodayView.tsx` | Today screen |
-| `src/components/MarketsView.tsx` | Markets screen with search and filter |
-| `src/components/ConvertView.tsx` | Converter screen |
-| `src/components/BanksView.tsx` | Bank buy/sell prices |
-| `src/components/AssetSheet.tsx` | Asset detail sheet with chart and watchlist star |
-| `src/components/SettingsSheet.tsx` | Display currency, appearance, glass, animations, sources |
-| `src/components/Sheet.tsx` | Shared bottom sheet / dialog |
-| `src/components/TabBar.tsx` | Floating tab bar and search button |
-| `src/lib/sheets.ts` | Back gesture closes the top sheet |
-| `src/lib/navigation.ts` | Screens, address-bar hash, pull distance |
-| `server/bank-quotes.ts` | Golomt and TDB quote adapters |
-| `server/fiat-history.ts` | Daily reference and cross-rate history |
-| `server/market-service.ts` | API validation, caches and failures |
-| `api/market.ts` | Vercel API function |
+| `src/App.tsx` | Аппын үндсэн бүтэц: дэлгэцүүд, дээд самбар, доод цэс, доороос гардаг цонхнууд, доош татаж шинэчлэх |
+| `src/app.css` | Загварын цорын ганц файл: өнгө, шилэн харагдац, байрлал, цайвар ба бараан горим |
+| `src/components/TodayView.tsx` | Today дэлгэц |
+| `src/components/MarketsView.tsx` | Markets дэлгэц, хайлт ба ангилал |
+| `src/components/ConvertView.tsx` | Мөнгө хөрвүүлэх дэлгэц |
+| `src/components/BanksView.tsx` | Банкуудын авах, зарах ханш |
+| `src/components/AssetSheet.tsx` | График, хяналтын жагсаалтын одтой дэлгэрэнгүй цонх |
+| `src/components/SettingsSheet.tsx` | Харах валют, өнгө төрх, шилэн харагдац, хөдөлгөөн, эх сурвалж |
+| `src/components/Sheet.tsx` | Доороос гардаг цонх, харилцах цонхны нийтлэг хэсэг |
+| `src/components/TabBar.tsx` | Хөвөгч доод цэс, хайлтын товч |
+| `src/lib/sheets.ts` | Буцах дохиогоор хамгийн дээрх цонхыг хаах |
+| `src/lib/navigation.ts` | Дэлгэцүүд, хаягийн мөрийн hash хэсэг, доош татах зай |
+| `server/bank-quotes.ts` | Голомт банк, ХХБ-ны ханшийг унших код |
+| `server/fiat-history.ts` | Өдрийн албан ханш, хөндлөн ханшийн түүх |
+| `server/market-service.ts` | API хүсэлтийг шалгах, өгөгдлийг түр хадгалах, алдааг зохицуулах |
+| `api/market.ts` | Vercel дээр ажиллах API функц |
 
-The updater removes files the redesign replaced (`src/styles.css`, `src/theme.css`, `src/market.css`, `src/native.css`, and the old `Sky`, `MarketOrbit`, `BankRates`, `Converter`, `CurrencyControl`, `ThemeControl` and `DataDialog` components) after copying them to the backup folder.
+Хуучин файлуудыг (`src/styles.css`, `src/theme.css`, `src/market.css`, `src/native.css`, мөн хуучин `Sky`, `MarketOrbit`, `BankRates`, `Converter`, `CurrencyControl`, `ThemeControl`, `DataDialog` компонентууд) скрипт эхлээд нөөц хавтаст хуулж аваад дараа нь устгана.
 
-Run `npm test` and `npm run build` after source changes.
+Кодоо өөрчилсөн бол `npm test`, `npm run build` хоёрыг ажиллуулж шалгаарай.
